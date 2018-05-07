@@ -1,3 +1,5 @@
+<a name="TeamSpeak3"></a>
+
 ## TeamSpeak3
 Main TeamSpeak Query Class
 
@@ -22,12 +24,12 @@ Main TeamSpeak Query Class
     * [.serverInfo()](#TeamSpeak3+serverInfo) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.serverIdGetByPort(port)](#TeamSpeak3+serverIdGetByPort) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.serverEdit(properties)](#TeamSpeak3+serverEdit) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.serverProcessStop()](#TeamSpeak3+serverProcessStop) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.serverProcessStop([msg])](#TeamSpeak3+serverProcessStop) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.connectionInfo()](#TeamSpeak3+connectionInfo) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.serverCreate(properties)](#TeamSpeak3+serverCreate) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.serverDelete(sid)](#TeamSpeak3+serverDelete) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.serverStart(sid)](#TeamSpeak3+serverStart) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.serverStop(sid)](#TeamSpeak3+serverStop) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.serverStop(sid, [msg])](#TeamSpeak3+serverStop) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.serverGroupCreate(name, [type])](#TeamSpeak3+serverGroupCreate) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.serverGroupClientList(sgid)](#TeamSpeak3+serverGroupClientList) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.serverGroupAddClient(cldbid, sgid)](#TeamSpeak3+serverGroupAddClient) ⇒ <code>Promise.&lt;object&gt;</code>
@@ -40,8 +42,8 @@ Main TeamSpeak Query Class
     * [.serverGroupDelPerm(sgid, perm, [permsid])](#TeamSpeak3+serverGroupDelPerm) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.channelCreate(name, [type])](#TeamSpeak3+channelCreate) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.channelGroupCreate(name, [type])](#TeamSpeak3+channelGroupCreate) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.getChannelByID(cid)](#TeamSpeak3+getChannelByID) ⇒ [<code>Promise.&lt;TeamSpeakChannel&gt;</code>](#TeamSpeakChannel)
-    * [.getChannelByName(name)](#TeamSpeak3+getChannelByName) ⇒ [<code>Promise.&lt;TeamSpeakChannel&gt;</code>](#TeamSpeakChannel)
+    * [.getChannelByID(cid)](#TeamSpeak3+getChannelByID) ⇒ <code>Promise.&lt;TeamSpeakChannel&gt;</code>
+    * [.getChannelByName(name)](#TeamSpeak3+getChannelByName) ⇒ <code>Promise.&lt;TeamSpeakChannel&gt;</code>
     * [.channelInfo(cid)](#TeamSpeak3+channelInfo) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.channelMove(cid, cpid, [order])](#TeamSpeak3+channelMove) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.channelDelete(cid, force)](#TeamSpeak3+channelDelete) ⇒ <code>Promise.&lt;object&gt;</code>
@@ -49,11 +51,12 @@ Main TeamSpeak Query Class
     * [.channelPermList(cid, permsid)](#TeamSpeak3+channelPermList) ⇒ <code>Promise.&lt;Array.&lt;object&gt;&gt;</code>
     * [.channelSetPerm(cid, perm, value, sid)](#TeamSpeak3+channelSetPerm) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.channelDelPerm(cid, perm, sid)](#TeamSpeak3+channelDelPerm) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.getClientByID(clid)](#TeamSpeak3+getClientByID) ⇒ [<code>Promise.&lt;TeamSpeakClient&gt;</code>](#TeamSpeakClient)
-    * [.getClientByDBID(cldbid)](#TeamSpeak3+getClientByDBID) ⇒ [<code>Promise.&lt;TeamSpeakClient&gt;</code>](#TeamSpeakClient)
-    * [.getClientByUID(uid)](#TeamSpeak3+getClientByUID) ⇒ [<code>Promise.&lt;TeamSpeakClient&gt;</code>](#TeamSpeakClient)
-    * [.getClientByName(name)](#TeamSpeak3+getClientByName) ⇒ [<code>Promise.&lt;TeamSpeakClient&gt;</code>](#TeamSpeakClient)
+    * [.getClientByID(clid)](#TeamSpeak3+getClientByID) ⇒ <code>Promise.&lt;TeamSpeakClient&gt;</code>
+    * [.getClientByDBID(cldbid)](#TeamSpeak3+getClientByDBID) ⇒ <code>Promise.&lt;TeamSpeakClient&gt;</code>
+    * [.getClientByUID(uid)](#TeamSpeak3+getClientByUID) ⇒ <code>Promise.&lt;TeamSpeakClient&gt;</code>
+    * [.getClientByName(name)](#TeamSpeak3+getClientByName) ⇒ <code>Promise.&lt;TeamSpeakClient&gt;</code>
     * [.clientInfo(clid)](#TeamSpeak3+clientInfo) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.clientDBList([start], [duration], count)](#TeamSpeak3+clientDBList) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.clientDBInfo(dbid)](#TeamSpeak3+clientDBInfo) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.clientKick(clid, reasonid, msg)](#TeamSpeak3+clientKick) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.clientMove(clid, cid, [cpw])](#TeamSpeak3+clientMove) ⇒ <code>Promise.&lt;object&gt;</code>
@@ -61,11 +64,15 @@ Main TeamSpeak Query Class
     * [.clientPermList(dbid, [permsid])](#TeamSpeak3+clientPermList) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.clientAddPerm(dbid, perm, value, [permsid], [skip], [negate])](#TeamSpeak3+clientAddPerm) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.clientDelPerm(dbid, perm, [permsid])](#TeamSpeak3+clientDelPerm) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.customSearch(ident, target)](#TeamSpeak3+customSearch) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.customInfo(cldbid)](#TeamSpeak3+customInfo) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.customDelete(cldbid, ident)](#TeamSpeak3+customDelete) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.customSet(cldbid, ident, value)](#TeamSpeak3+customSet) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.sendTextMessage(target, targetmode, msg)](#TeamSpeak3+sendTextMessage) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.getServerGroupByID(sgid)](#TeamSpeak3+getServerGroupByID) ⇒ [<code>Promise.&lt;TeamSpeakServerGroup&gt;</code>](#TeamSpeakServerGroup)
-    * [.getServerGroupByName(name)](#TeamSpeak3+getServerGroupByName) ⇒ [<code>Promise.&lt;TeamSpeakServerGroup&gt;</code>](#TeamSpeakServerGroup)
-    * [.getChannelGroupByID(cgid)](#TeamSpeak3+getChannelGroupByID) ⇒ [<code>Promise.&lt;TeamSpeakServerGroup&gt;</code>](#TeamSpeakServerGroup)
-    * [.getChannelGroupByName(name)](#TeamSpeak3+getChannelGroupByName) ⇒ [<code>Promise.&lt;TeamSpeakServerGroup&gt;</code>](#TeamSpeakServerGroup)
+    * [.getServerGroupByID(sgid)](#TeamSpeak3+getServerGroupByID) ⇒ <code>Promise.&lt;TeamSpeakServerGroup&gt;</code>
+    * [.getServerGroupByName(name)](#TeamSpeak3+getServerGroupByName) ⇒ <code>Promise.&lt;TeamSpeakServerGroup&gt;</code>
+    * [.getChannelGroupByID(cgid)](#TeamSpeak3+getChannelGroupByID) ⇒ <code>Promise.&lt;TeamSpeakServerGroup&gt;</code>
+    * [.getChannelGroupByName(name)](#TeamSpeak3+getChannelGroupByName) ⇒ <code>Promise.&lt;TeamSpeakServerGroup&gt;</code>
     * [.setClientChannelGroup(cgid, cid, cldbid)](#TeamSpeak3+setClientChannelGroup) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.deleteChannelGroup(cgid, [force])](#TeamSpeak3+deleteChannelGroup) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.channelGroupCopy(scgid, [tcgid], [type], [name])](#TeamSpeak3+channelGroupCopy) ⇒ <code>Promise.&lt;object&gt;</code>
@@ -73,7 +80,7 @@ Main TeamSpeak Query Class
     * [.channelGroupPermList(cgid, [permsid])](#TeamSpeak3+channelGroupPermList) ⇒ <code>Promise.&lt;Array.&lt;object&gt;&gt;</code>
     * [.channelGroupAddPerm(cgid, perm, value, [permsid], [skip], [negate])](#TeamSpeak3+channelGroupAddPerm) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.channelGroupDelPerm(cgid, perm, [permsid])](#TeamSpeak3+channelGroupDelPerm) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.channelGroupClientList(cgid, [cid])](#TeamSpeak3+channelGroupClientList) ⇒ [<code>Promise.&lt;TeamSpeakClient&gt;</code>](#TeamSpeakClient)
+    * [.channelGroupClientList(cgid, [cid])](#TeamSpeak3+channelGroupClientList) ⇒ <code>Promise.&lt;TeamSpeakClient&gt;</code>
     * [.permissionList()](#TeamSpeak3+permissionList) ⇒ <code>Promise.&lt;Array.&lt;object&gt;&gt;</code>
     * [.permIdGetByName(permsid)](#TeamSpeak3+permIdGetByName) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.permGet(key)](#TeamSpeak3+permGet) ⇒ <code>Promise.&lt;object&gt;</code>
@@ -108,7 +115,7 @@ Main TeamSpeak Query Class
     * [.clientList(filter)](#TeamSpeak3+clientList) ⇒ <code>Promise.&lt;Array.&lt;TeamSpeakClient&gt;&gt;</code>
     * [.ftInitUpload(transfer)](#TeamSpeak3+ftInitUpload) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.ftInitDownload(transfer)](#TeamSpeak3+ftInitDownload) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.getIcon(name)](#TeamSpeak3+getIcon) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.downloadIcon(name)](#TeamSpeak3+downloadIcon) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.getIconName()](#TeamSpeak3+getIconName) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.quit()](#TeamSpeak3+quit) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.toArray()](#TeamSpeak3+toArray) ⇒ <code>Array.&lt;any&gt;</code>
@@ -325,12 +332,17 @@ Changes the selected virtual servers configuration using given properties. Note 
 
 <a name="TeamSpeak3+serverProcessStop"></a>
 
-### teamSpeak3.serverProcessStop() ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.serverProcessStop([msg]) ⇒ <code>Promise.&lt;object&gt;</code>
 Stops the entire TeamSpeak 3 Server instance by shutting down the process.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
 **Async**:   
 **Version**: 1.0  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| [msg] | <code>string</code> | Specifies a text message that is sent to the clients before the client disconnects (requires TeamSpeak Server 3.2.0 or newer). |
+
 <a name="TeamSpeak3+connectionInfo"></a>
 
 ### teamSpeak3.connectionInfo() ⇒ <code>Promise.&lt;object&gt;</code>
@@ -381,7 +393,7 @@ Starts the virtual server. Depending on your permissions, you're able to start e
 
 <a name="TeamSpeak3+serverStop"></a>
 
-### teamSpeak3.serverStop(sid) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.serverStop(sid, [msg]) ⇒ <code>Promise.&lt;object&gt;</code>
 Stops the virtual server. Depending on your permissions, you're able to stop either your own virtual server only or all virtual servers in the server instance.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -391,6 +403,7 @@ Stops the virtual server. Depending on your permissions, you're able to stop eit
 | Param | Type | Description |
 | --- | --- | --- |
 | sid | <code>number</code> | the server id |
+| [msg] | <code>string</code> | Specifies a text message that is sent to the clients before the client disconnects (requires TeamSpeak Server 3.2.0 or newer). |
 
 <a name="TeamSpeak3+serverGroupCreate"></a>
 
@@ -568,11 +581,11 @@ Creates a new channel group using a given name. The optional type parameter can 
 
 <a name="TeamSpeak3+getChannelByID"></a>
 
-### teamSpeak3.getChannelByID(cid) ⇒ [<code>Promise.&lt;TeamSpeakChannel&gt;</code>](#TeamSpeakChannel)
+### teamSpeak3.getChannelByID(cid) ⇒ <code>Promise.&lt;TeamSpeakChannel&gt;</code>
 Retrieves a Single Channel by the given Channel ID
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
-**Returns**: [<code>Promise.&lt;TeamSpeakChannel&gt;</code>](#TeamSpeakChannel) - Promise object which returns the Channel Object or undefined if not found  
+**Returns**: <code>Promise.&lt;TeamSpeakChannel&gt;</code> - Promise object which returns the Channel Object or undefined if not found  
 **Async**:   
 **Version**: 1.0  
 
@@ -582,11 +595,11 @@ Retrieves a Single Channel by the given Channel ID
 
 <a name="TeamSpeak3+getChannelByName"></a>
 
-### teamSpeak3.getChannelByName(name) ⇒ [<code>Promise.&lt;TeamSpeakChannel&gt;</code>](#TeamSpeakChannel)
+### teamSpeak3.getChannelByName(name) ⇒ <code>Promise.&lt;TeamSpeakChannel&gt;</code>
 Retrieves a Single Channel by the given Channel Name
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
-**Returns**: [<code>Promise.&lt;TeamSpeakChannel&gt;</code>](#TeamSpeakChannel) - Promise object which returns the Channel Object or undefined if not found  
+**Returns**: <code>Promise.&lt;TeamSpeakChannel&gt;</code> - Promise object which returns the Channel Object or undefined if not found  
 **Async**:   
 **Version**: 1.0  
 
@@ -697,11 +710,11 @@ Removes a set of specified permissions from a channel. Multiple permissions can 
 
 <a name="TeamSpeak3+getClientByID"></a>
 
-### teamSpeak3.getClientByID(clid) ⇒ [<code>Promise.&lt;TeamSpeakClient&gt;</code>](#TeamSpeakClient)
+### teamSpeak3.getClientByID(clid) ⇒ <code>Promise.&lt;TeamSpeakClient&gt;</code>
 Retrieves a Single Client by the given Client ID
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
-**Returns**: [<code>Promise.&lt;TeamSpeakClient&gt;</code>](#TeamSpeakClient) - Promise object which returns the Client or undefined if not found  
+**Returns**: <code>Promise.&lt;TeamSpeakClient&gt;</code> - Promise object which returns the Client or undefined if not found  
 **Async**:   
 **Version**: 1.0  
 
@@ -711,11 +724,11 @@ Retrieves a Single Client by the given Client ID
 
 <a name="TeamSpeak3+getClientByDBID"></a>
 
-### teamSpeak3.getClientByDBID(cldbid) ⇒ [<code>Promise.&lt;TeamSpeakClient&gt;</code>](#TeamSpeakClient)
+### teamSpeak3.getClientByDBID(cldbid) ⇒ <code>Promise.&lt;TeamSpeakClient&gt;</code>
 Retrieves a Single Client by the given Client Database ID
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
-**Returns**: [<code>Promise.&lt;TeamSpeakClient&gt;</code>](#TeamSpeakClient) - Promise object which returns the Client or undefined if not found  
+**Returns**: <code>Promise.&lt;TeamSpeakClient&gt;</code> - Promise object which returns the Client or undefined if not found  
 **Async**:   
 **Version**: 1.0  
 
@@ -725,11 +738,11 @@ Retrieves a Single Client by the given Client Database ID
 
 <a name="TeamSpeak3+getClientByUID"></a>
 
-### teamSpeak3.getClientByUID(uid) ⇒ [<code>Promise.&lt;TeamSpeakClient&gt;</code>](#TeamSpeakClient)
+### teamSpeak3.getClientByUID(uid) ⇒ <code>Promise.&lt;TeamSpeakClient&gt;</code>
 Retrieves a Single Client by the given Client Unique Identifier
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
-**Returns**: [<code>Promise.&lt;TeamSpeakClient&gt;</code>](#TeamSpeakClient) - Promise object which returns the Client or undefined if not found  
+**Returns**: <code>Promise.&lt;TeamSpeakClient&gt;</code> - Promise object which returns the Client or undefined if not found  
 **Async**:   
 **Version**: 1.0  
 
@@ -739,11 +752,11 @@ Retrieves a Single Client by the given Client Unique Identifier
 
 <a name="TeamSpeak3+getClientByName"></a>
 
-### teamSpeak3.getClientByName(name) ⇒ [<code>Promise.&lt;TeamSpeakClient&gt;</code>](#TeamSpeakClient)
+### teamSpeak3.getClientByName(name) ⇒ <code>Promise.&lt;TeamSpeakClient&gt;</code>
 Retrieves a Single Client by the given Client Unique Identifier
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
-**Returns**: [<code>Promise.&lt;TeamSpeakClient&gt;</code>](#TeamSpeakClient) - Promise object which returns the Client or undefined if not found  
+**Returns**: <code>Promise.&lt;TeamSpeakClient&gt;</code> - Promise object which returns the Client or undefined if not found  
 **Async**:   
 **Version**: 1.0  
 
@@ -764,6 +777,22 @@ Returns General Info of the Client, requires the Client to be online
 | Param | Type | Description |
 | --- | --- | --- |
 | clid | <code>number</code> | the client id |
+
+<a name="TeamSpeak3+clientDBList"></a>
+
+### teamSpeak3.clientDBList([start], [duration], count) ⇒ <code>Promise.&lt;object&gt;</code>
+Returns the Clients Database List
+
+**Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
+**Returns**: <code>Promise.&lt;object&gt;</code> - Returns the Client Database Info  
+**Async**:   
+**Version**: 1.0.1  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| [start] | <code>number</code> | <code>0</code> | Start Offset |
+| [duration] | <code>number</code> | <code>1000</code> | Duration or Limit of Clients |
+| count | <code>boolean</code> | <code>true</code> | True when the results should be counted |
 
 <a name="TeamSpeak3+clientDBInfo"></a>
 
@@ -873,10 +902,74 @@ Removes a set of specified permissions from a client. Multiple permissions can b
 | perm | <code>string</code> \| <code>number</code> |  | The permid or permsid |
 | [permsid] | <code>boolean</code> | <code>false</code> | Whether a permsid or permid should be used |
 
+<a name="TeamSpeak3+customSearch"></a>
+
+### teamSpeak3.customSearch(ident, target) ⇒ <code>Promise.&lt;object&gt;</code>
+Searches for custom client properties specified by ident and value.
+The value parameter can include regular characters and SQL wildcard characters (e.g. %).
+
+**Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
+**Returns**: <code>Promise.&lt;object&gt;</code> - Promise Object  
+**Async**:   
+**Version**: 1.3  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| ident | <code>string</code> | the key to search for |
+| target | <code>string</code> | the search pattern to use |
+
+<a name="TeamSpeak3+customInfo"></a>
+
+### teamSpeak3.customInfo(cldbid) ⇒ <code>Promise.&lt;object&gt;</code>
+Displays a list of custom properties for the client specified with cldbid.
+
+**Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
+**Returns**: <code>Promise.&lt;object&gt;</code> - Promise Object  
+**Async**:   
+**Version**: 1.3  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| cldbid | <code>number</code> | The Client Database ID which should be retrieved |
+
+<a name="TeamSpeak3+customDelete"></a>
+
+### teamSpeak3.customDelete(cldbid, ident) ⇒ <code>Promise.&lt;object&gt;</code>
+Removes a custom property from a client specified by the cldbid.
+This requires TeamSpeak Server Version 3.2.0 or newer.
+
+**Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
+**Returns**: <code>Promise.&lt;object&gt;</code> - Promise Object  
+**Async**:   
+**Version**: 1.3  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| cldbid | <code>number</code> | The Client Database ID which should be changed |
+| ident | <code>string</code> | The Key which should be deleted |
+
+<a name="TeamSpeak3+customSet"></a>
+
+### teamSpeak3.customSet(cldbid, ident, value) ⇒ <code>Promise.&lt;object&gt;</code>
+Creates or updates a custom property for client specified by the cldbid.
+Ident and value can be any value, and are the key value pair of the custom property.
+This requires TeamSpeak Server Version 3.2.0 or newer.
+
+**Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
+**Returns**: <code>Promise.&lt;object&gt;</code> - Promise Object  
+**Async**:   
+**Version**: 1.3  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| cldbid | <code>number</code> | The Client Database ID which should be changed |
+| ident | <code>string</code> | The Key which should be set |
+| value | <code>string</code> | The Value which should be set |
+
 <a name="TeamSpeak3+sendTextMessage"></a>
 
 ### teamSpeak3.sendTextMessage(target, targetmode, msg) ⇒ <code>Promise.&lt;object&gt;</code>
-Sends a text message a specified target. 
+Sends a text message a specified target.
 The type of the target is determined by targetmode while target specifies the ID of the recipient, whether it be a virtual server, a channel or a client.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -892,11 +985,11 @@ The type of the target is determined by targetmode while target specifies the ID
 
 <a name="TeamSpeak3+getServerGroupByID"></a>
 
-### teamSpeak3.getServerGroupByID(sgid) ⇒ [<code>Promise.&lt;TeamSpeakServerGroup&gt;</code>](#TeamSpeakServerGroup)
+### teamSpeak3.getServerGroupByID(sgid) ⇒ <code>Promise.&lt;TeamSpeakServerGroup&gt;</code>
 Retrieves a single ServerGroup by the given ServerGroup ID
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
-**Returns**: [<code>Promise.&lt;TeamSpeakServerGroup&gt;</code>](#TeamSpeakServerGroup) - Promise object which returns the ServerGroup or undefined if not found  
+**Returns**: <code>Promise.&lt;TeamSpeakServerGroup&gt;</code> - Promise object which returns the ServerGroup or undefined if not found  
 **Async**:   
 **Version**: 1.0  
 
@@ -906,11 +999,11 @@ Retrieves a single ServerGroup by the given ServerGroup ID
 
 <a name="TeamSpeak3+getServerGroupByName"></a>
 
-### teamSpeak3.getServerGroupByName(name) ⇒ [<code>Promise.&lt;TeamSpeakServerGroup&gt;</code>](#TeamSpeakServerGroup)
+### teamSpeak3.getServerGroupByName(name) ⇒ <code>Promise.&lt;TeamSpeakServerGroup&gt;</code>
 Retrieves a single ServerGroup by the given ServerGroup Name
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
-**Returns**: [<code>Promise.&lt;TeamSpeakServerGroup&gt;</code>](#TeamSpeakServerGroup) - Promise object which returns the ServerGroup or undefined if not found  
+**Returns**: <code>Promise.&lt;TeamSpeakServerGroup&gt;</code> - Promise object which returns the ServerGroup or undefined if not found  
 **Async**:   
 **Version**: 1.0  
 
@@ -920,11 +1013,11 @@ Retrieves a single ServerGroup by the given ServerGroup Name
 
 <a name="TeamSpeak3+getChannelGroupByID"></a>
 
-### teamSpeak3.getChannelGroupByID(cgid) ⇒ [<code>Promise.&lt;TeamSpeakServerGroup&gt;</code>](#TeamSpeakServerGroup)
+### teamSpeak3.getChannelGroupByID(cgid) ⇒ <code>Promise.&lt;TeamSpeakServerGroup&gt;</code>
 Retrieves a single ChannelGroup by the given ChannelGroup ID
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
-**Returns**: [<code>Promise.&lt;TeamSpeakServerGroup&gt;</code>](#TeamSpeakServerGroup) - Promise object which returns the ChannelGroup or undefined if not found  
+**Returns**: <code>Promise.&lt;TeamSpeakServerGroup&gt;</code> - Promise object which returns the ChannelGroup or undefined if not found  
 **Async**:   
 **Version**: 1.0  
 
@@ -934,11 +1027,11 @@ Retrieves a single ChannelGroup by the given ChannelGroup ID
 
 <a name="TeamSpeak3+getChannelGroupByName"></a>
 
-### teamSpeak3.getChannelGroupByName(name) ⇒ [<code>Promise.&lt;TeamSpeakServerGroup&gt;</code>](#TeamSpeakServerGroup)
+### teamSpeak3.getChannelGroupByName(name) ⇒ <code>Promise.&lt;TeamSpeakServerGroup&gt;</code>
 Retrieves a single ChannelGroup by the given ChannelGroup Name
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
-**Returns**: [<code>Promise.&lt;TeamSpeakServerGroup&gt;</code>](#TeamSpeakServerGroup) - Promise object which returns the ChannelGroup or undefined if not found  
+**Returns**: <code>Promise.&lt;TeamSpeakServerGroup&gt;</code> - Promise object which returns the ChannelGroup or undefined if not found  
 **Async**:   
 **Version**: 1.0  
 
@@ -1054,7 +1147,7 @@ Removes a set of specified permissions from the channel group. A permission can 
 
 <a name="TeamSpeak3+channelGroupClientList"></a>
 
-### teamSpeak3.channelGroupClientList(cgid, [cid]) ⇒ [<code>Promise.&lt;TeamSpeakClient&gt;</code>](#TeamSpeakClient)
+### teamSpeak3.channelGroupClientList(cgid, [cid]) ⇒ <code>Promise.&lt;TeamSpeakClient&gt;</code>
 Displays the IDs of all clients currently residing in the channel group.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -1518,9 +1611,9 @@ Initializes a file transfer download. clientftfid is an arbitrary ID to identify
 | [transfer.cpw] | <code>string</code> | <code>&quot;\&quot;\&quot;&quot;</code> | Channel Password of the Channel which will be uploaded to |
 | [transfer.seekpos] | <code>number</code> | <code>0</code> | <Description Pending File Startposition?> |
 
-<a name="TeamSpeak3+getIcon"></a>
+<a name="TeamSpeak3+downloadIcon"></a>
 
-### teamSpeak3.getIcon(name) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.downloadIcon(name) ⇒ <code>Promise.&lt;object&gt;</code>
 Returns an Icon with the given Name
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -1589,7 +1682,7 @@ Client Join Event
 
 | Name | Type | Description |
 | --- | --- | --- |
-| client | [<code>TeamSpeakClient</code>](#TeamSpeakClient) | The Client which joined the Server |
+| client | <code>TeamSpeakClient</code> | The Client which joined the Server |
 
 <a name="TeamSpeak3+event_clientdisconnect"></a>
 
@@ -1700,3 +1793,4 @@ Channel Delete Event
 | --- | --- | --- |
 | invoker | <code>class</code> | The Client which deleted the channel |
 | cid | <code>class</code> | The Channel ID which has been deleted |
+
