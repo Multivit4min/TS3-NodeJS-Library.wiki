@@ -1,11 +1,13 @@
-## TeamSpeakClient ⇐ [<code>Abstract</code>](#Abstract)
+<a name="TeamSpeakClient"></a>
+
+## TeamSpeakClient ⇐ <code>Abstract</code>
 Class representing a TeamSpeak Client
 
 **Kind**: global class  
-**Extends**: [<code>Abstract</code>](#Abstract)  
+**Extends**: <code>Abstract</code>  
 **Emits**: [<code>move</code>](#TeamSpeakClient+event_move), [<code>textmessage</code>](#TeamSpeakClient+event_textmessage), [<code>clientdisconnect</code>](#TeamSpeakClient+event_clientdisconnect)  
 
-* [TeamSpeakClient](#TeamSpeakClient) ⇐ [<code>Abstract</code>](#Abstract)
+* [TeamSpeakClient](#TeamSpeakClient) ⇐ <code>Abstract</code>
     * [new TeamSpeakClient(parent, c)](#new_TeamSpeakClient_new)
     * [.getDBID()](#TeamSpeakClient+getDBID) ⇒ <code>number</code>
     * [.getID()](#TeamSpeakClient+getID) ⇒ <code>number</code>
@@ -14,6 +16,9 @@ Class representing a TeamSpeak Client
     * [.getURL()](#TeamSpeakClient+getURL) ⇒ <code>string</code>
     * [.getInfo()](#TeamSpeakClient+getInfo) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.getDBInfo()](#TeamSpeakClient+getDBInfo) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.customInfo()](#TeamSpeakClient+customInfo) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.customDelete(ident)](#TeamSpeakClient+customDelete) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.customSet(ident, value)](#TeamSpeakClient+customSet) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.kickFromServer(msg)](#TeamSpeakClient+kickFromServer) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.kickFromChannel(msg)](#TeamSpeakClient+kickFromChannel) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.move(cid, [cpw])](#TeamSpeakClient+move) ⇒ <code>Promise.&lt;object&gt;</code>
@@ -28,14 +33,7 @@ Class representing a TeamSpeak Client
     * [.getIcon()](#TeamSpeakClient+getIcon) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.getAvatarName()](#TeamSpeakClient+getAvatarName) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.getIconName()](#TeamSpeakClient+getIconName) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.on(name, cb)](#Abstract+on)
-    * [.removeAllListeners()](#Abstract+removeAllListeners)
-    * [.execute(Command, [Object], [Array])](#Abstract+execute) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.filter(array, filter)](#Abstract+filter) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.getCache()](#Abstract+getCache) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.updateCache()](#Abstract+updateCache)
-    * [.getParent()](#Abstract+getParent) ⇒ [<code>TeamSpeak3</code>](#TeamSpeak3)
-    * ["move"](#TeamSpeakClient+event_move) ⇒ [<code>TeamSpeakChannel</code>](#TeamSpeakChannel)
+    * ["move"](#TeamSpeakClient+event_move) ⇒ <code>TeamSpeakChannel</code>
     * ["textmessage"](#TeamSpeakClient+event_textmessage) ⇒ <code>string</code>
     * ["clientdisconnect"](#TeamSpeakClient+event_clientdisconnect)
 
@@ -112,6 +110,44 @@ Returns the Clients Database Info
 **Returns**: <code>Promise.&lt;object&gt;</code> - Returns the Client Database Info  
 **Async**:   
 **Version**: 1.0  
+<a name="TeamSpeakClient+customInfo"></a>
+
+### teamSpeakClient.customInfo() ⇒ <code>Promise.&lt;object&gt;</code>
+Displays a list of custom properties for the client
+
+**Kind**: instance method of [<code>TeamSpeakClient</code>](#TeamSpeakClient)  
+**Async**:   
+**Version**: 1.3  
+<a name="TeamSpeakClient+customDelete"></a>
+
+### teamSpeakClient.customDelete(ident) ⇒ <code>Promise.&lt;object&gt;</code>
+Removes a custom property from the client
+This requires TeamSpeak Server Version 3.2.0 or newer.
+
+**Kind**: instance method of [<code>TeamSpeakClient</code>](#TeamSpeakClient)  
+**Async**:   
+**Version**: 1.3  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| ident | <code>string</code> | The Key which should be deleted |
+
+<a name="TeamSpeakClient+customSet"></a>
+
+### teamSpeakClient.customSet(ident, value) ⇒ <code>Promise.&lt;object&gt;</code>
+Creates or updates a custom property for the client.
+Ident and value can be any value, and are the key value pair of the custom property.
+This requires TeamSpeak Server Version 3.2.0 or newer.
+
+**Kind**: instance method of [<code>TeamSpeakClient</code>](#TeamSpeakClient)  
+**Async**:   
+**Version**: 1.3  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| ident | <code>string</code> | The Key which should be set |
+| value | <code>string</code> | The Value which should be set |
+
 <a name="TeamSpeakClient+kickFromServer"></a>
 
 ### teamSpeakClient.kickFromServer(msg) ⇒ <code>Promise.&lt;object&gt;</code>
@@ -290,85 +326,13 @@ Gets the Icon Name of the Client
 **Kind**: instance method of [<code>TeamSpeakClient</code>](#TeamSpeakClient)  
 **Async**:   
 **Version**: 1.0  
-<a name="Abstract+on"></a>
-
-### teamSpeakClient.on(name, cb)
-Subscribes to parent Events
-
-**Kind**: instance method of [<code>TeamSpeakClient</code>](#TeamSpeakClient)  
-**Version**: 1.0  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| name | <code>string</code> | The Event Name which should be subscribed to |
-| cb | <code>function</code> | The Callback |
-
-<a name="Abstract+removeAllListeners"></a>
-
-### teamSpeakClient.removeAllListeners()
-Safely unsubscribes to all Events
-
-**Kind**: instance method of [<code>TeamSpeakClient</code>](#TeamSpeakClient)  
-**Version**: 1.0  
-<a name="Abstract+execute"></a>
-
-### teamSpeakClient.execute(Command, [Object], [Array]) ⇒ <code>Promise.&lt;object&gt;</code>
-Sends a command to the TeamSpeak Server.
-
-**Kind**: instance method of [<code>TeamSpeakClient</code>](#TeamSpeakClient)  
-**Returns**: <code>Promise.&lt;object&gt;</code> - Promise object which returns the Information about the Query executed  
-**Async**:   
-**Version**: 1.0  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| Command | <code>string</code> | The Command which should get executed on the TeamSpeak Server |
-| [Object] | <code>object</code> | Optional the Parameters |
-| [Array] | <code>object</code> | Optional Flagwords |
-
-<a name="Abstract+filter"></a>
-
-### teamSpeakClient.filter(array, filter) ⇒ <code>Promise.&lt;object&gt;</code>
-Filters an Object with given Option
-
-**Kind**: instance method of [<code>TeamSpeakClient</code>](#TeamSpeakClient)  
-**Returns**: <code>Promise.&lt;object&gt;</code> - Promise object  
-**Async**:   
-**Version**: 1.0  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| array | <code>object</code> | The Object which should get filtered |
-| filter | <code>object</code> | Filter Object |
-
-<a name="Abstract+getCache"></a>
-
-### teamSpeakClient.getCache() ⇒ <code>Promise.&lt;object&gt;</code>
-Returns the data from the last List Command
-
-**Kind**: instance method of [<code>TeamSpeakClient</code>](#TeamSpeakClient)  
-**Version**: 1.0  
-<a name="Abstract+updateCache"></a>
-
-### teamSpeakClient.updateCache()
-Sets the Data from the Last List Command
-
-**Kind**: instance method of [<code>TeamSpeakClient</code>](#TeamSpeakClient)  
-**Version**: 1.0  
-<a name="Abstract+getParent"></a>
-
-### teamSpeakClient.getParent() ⇒ [<code>TeamSpeak3</code>](#TeamSpeak3)
-Returns the Parent Class
-
-**Kind**: instance method of [<code>TeamSpeakClient</code>](#TeamSpeakClient)  
-**Version**: 1.0  
 <a name="TeamSpeakClient+event_move"></a>
 
-### "move" ⇒ [<code>TeamSpeakChannel</code>](#TeamSpeakChannel)
+### "move" ⇒ <code>TeamSpeakChannel</code>
 Move event
 
 **Kind**: event emitted by [<code>TeamSpeakClient</code>](#TeamSpeakClient)  
-**Returns**: [<code>TeamSpeakChannel</code>](#TeamSpeakChannel) - The Channel where the Client moved to  
+**Returns**: <code>TeamSpeakChannel</code> - The Channel where the Client moved to  
 <a name="TeamSpeakClient+event_textmessage"></a>
 
 ### "textmessage" ⇒ <code>string</code>
