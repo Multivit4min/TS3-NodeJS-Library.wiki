@@ -30,8 +30,7 @@ Class representing a TeamSpeak Client
     * [.getIconName()](#TeamSpeakClient+getIconName) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.on(name, cb)](#Abstract+on)
     * [.removeAllListeners()](#Abstract+removeAllListeners)
-    * [.execute(Command, [Object], [Array], [Boolean])](#Abstract+execute) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [._commandCache(args)](#Abstract+_commandCache) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.execute(Command, [Object], [Array])](#Abstract+execute) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.filter(array, filter)](#Abstract+filter) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.getCache()](#Abstract+getCache) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.updateCache()](#Abstract+updateCache)
