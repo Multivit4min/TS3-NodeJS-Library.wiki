@@ -1,3 +1,5 @@
+<a name="Abstract"></a>
+
 ## Abstract
 Abstract Class
 
@@ -7,12 +9,10 @@ Abstract Class
     * [new Abstract(parent, c)](#new_Abstract_new)
     * [.on(name, cb)](#Abstract+on)
     * [.removeAllListeners()](#Abstract+removeAllListeners)
-    * [.execute(Command, [Object], [Array], [Boolean])](#Abstract+execute) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [._commandCache(args)](#Abstract+_commandCache) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.filter(array, filter)](#Abstract+filter) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.getCache()](#Abstract+getCache) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.updateCache()](#Abstract+updateCache)
-    * [.getParent()](#Abstract+getParent) ⇒ [<code>TeamSpeak3</code>](#TeamSpeak3)
+    * [.getParent()](#Abstract+getParent) ⇒ <code>TeamSpeak3</code>
 
 <a name="new_Abstract_new"></a>
 
@@ -45,22 +45,6 @@ Safely unsubscribes to all Events
 
 **Kind**: instance method of [<code>Abstract</code>](#Abstract)  
 **Version**: 1.0  
-<a name="Abstract+execute"></a>
-
-### abstract.execute(Command, [Object], [Array]) ⇒ <code>Promise.&lt;object&gt;</code>
-Sends a command to the TeamSpeak Server.
-
-**Kind**: instance method of [<code>Abstract</code>](#Abstract)  
-**Returns**: <code>Promise.&lt;object&gt;</code> - Promise object which returns the Information about the Query executed  
-**Async**:   
-**Version**: 1.0  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| Command | <code>string</code> | The Command which should get executed on the TeamSpeak Server |
-| [Object] | <code>object</code> | Optional the Parameters |
-| [Array] | <code>object</code> | Optional Flagwords |
-
 <a name="Abstract+filter"></a>
 
 ### abstract.filter(array, filter) ⇒ <code>Promise.&lt;object&gt;</code>
@@ -92,7 +76,7 @@ Sets the Data from the Last List Command
 **Version**: 1.0  
 <a name="Abstract+getParent"></a>
 
-### abstract.getParent() ⇒ [<code>TeamSpeak3</code>](#TeamSpeak3)
+### abstract.getParent() ⇒ <code>TeamSpeak3</code>
 Returns the Parent Class
 
 **Kind**: instance method of [<code>Abstract</code>](#Abstract)  
