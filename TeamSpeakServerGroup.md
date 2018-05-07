@@ -1,10 +1,12 @@
-## TeamSpeakServerGroup ⇐ [<code>Abstract</code>](#Abstract)
+<a name="TeamSpeakServerGroup"></a>
+
+## TeamSpeakServerGroup ⇐ <code>Abstract</code>
 Class representing a TeamSpeak ServerGroup
 
 **Kind**: global class  
-**Extends**: [<code>Abstract</code>](#Abstract)  
+**Extends**: <code>Abstract</code>  
 
-* [TeamSpeakServerGroup](#TeamSpeakServerGroup) ⇐ [<code>Abstract</code>](#Abstract)
+* [TeamSpeakServerGroup](#TeamSpeakServerGroup) ⇐ <code>Abstract</code>
     * [new TeamSpeakServerGroup(parent, c)](#new_TeamSpeakServerGroup_new)
     * [.getSGID()](#TeamSpeakServerGroup+getSGID) ⇒ <code>number</code>
     * [.del(force)](#TeamSpeakServerGroup+del) ⇒ <code>Promise.&lt;object&gt;</code>
@@ -18,13 +20,6 @@ Class representing a TeamSpeak ServerGroup
     * [.clientList()](#TeamSpeakServerGroup+clientList) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.getIcon()](#TeamSpeakServerGroup+getIcon) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.getIconName()](#TeamSpeakServerGroup+getIconName) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.on(name, cb)](#Abstract+on)
-    * [.removeAllListeners()](#Abstract+removeAllListeners)
-    * [.execute(Command, [Object], [Array])](#Abstract+execute) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.filter(array, filter)](#Abstract+filter) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.getCache()](#Abstract+getCache) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.updateCache()](#Abstract+updateCache)
-    * [.getParent()](#Abstract+getParent) ⇒ [<code>TeamSpeak3</code>](#TeamSpeak3)
 
 <a name="new_TeamSpeakServerGroup_new"></a>
 
@@ -180,76 +175,4 @@ Gets the Icon Name of the Server Group
 
 **Kind**: instance method of [<code>TeamSpeakServerGroup</code>](#TeamSpeakServerGroup)  
 **Async**:   
-**Version**: 1.0  
-<a name="Abstract+on"></a>
-
-### teamSpeakServerGroup.on(name, cb)
-Subscribes to parent Events
-
-**Kind**: instance method of [<code>TeamSpeakServerGroup</code>](#TeamSpeakServerGroup)  
-**Version**: 1.0  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| name | <code>string</code> | The Event Name which should be subscribed to |
-| cb | <code>function</code> | The Callback |
-
-<a name="Abstract+removeAllListeners"></a>
-
-### teamSpeakServerGroup.removeAllListeners()
-Safely unsubscribes to all Events
-
-**Kind**: instance method of [<code>TeamSpeakServerGroup</code>](#TeamSpeakServerGroup)  
-**Version**: 1.0  
-<a name="Abstract+execute"></a>
-
-### teamSpeakServerGroup.execute(Command, [Object], [Array]) ⇒ <code>Promise.&lt;object&gt;</code>
-Sends a command to the TeamSpeak Server.
-
-**Kind**: instance method of [<code>TeamSpeakServerGroup</code>](#TeamSpeakServerGroup)  
-**Returns**: <code>Promise.&lt;object&gt;</code> - Promise object which returns the Information about the Query executed  
-**Async**:   
-**Version**: 1.0  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| Command | <code>string</code> | The Command which should get executed on the TeamSpeak Server |
-| [Object] | <code>object</code> | Optional the Parameters |
-| [Array] | <code>object</code> | Optional Flagwords |
-
-<a name="Abstract+filter"></a>
-
-### teamSpeakServerGroup.filter(array, filter) ⇒ <code>Promise.&lt;object&gt;</code>
-Filters an Object with given Option
-
-**Kind**: instance method of [<code>TeamSpeakServerGroup</code>](#TeamSpeakServerGroup)  
-**Returns**: <code>Promise.&lt;object&gt;</code> - Promise object  
-**Async**:   
-**Version**: 1.0  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| array | <code>object</code> | The Object which should get filtered |
-| filter | <code>object</code> | Filter Object |
-
-<a name="Abstract+getCache"></a>
-
-### teamSpeakServerGroup.getCache() ⇒ <code>Promise.&lt;object&gt;</code>
-Returns the data from the last List Command
-
-**Kind**: instance method of [<code>TeamSpeakServerGroup</code>](#TeamSpeakServerGroup)  
-**Version**: 1.0  
-<a name="Abstract+updateCache"></a>
-
-### teamSpeakServerGroup.updateCache()
-Sets the Data from the Last List Command
-
-**Kind**: instance method of [<code>TeamSpeakServerGroup</code>](#TeamSpeakServerGroup)  
-**Version**: 1.0  
-<a name="Abstract+getParent"></a>
-
-### teamSpeakServerGroup.getParent() ⇒ [<code>TeamSpeak3</code>](#TeamSpeak3)
-Returns the Parent Class
-
-**Kind**: instance method of [<code>TeamSpeakServerGroup</code>](#TeamSpeakServerGroup)  
 **Version**: 1.0  
