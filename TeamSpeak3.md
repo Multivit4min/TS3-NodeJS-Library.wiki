@@ -114,8 +114,15 @@ Main TeamSpeak Query Class
     * [.serverGroupList(filter)](#TeamSpeak3+serverGroupList) ⇒ <code>Promise.&lt;Array.&lt;TeamSpeakServerGroup&gt;&gt;</code>
     * [.channelList(filter)](#TeamSpeak3+channelList) ⇒ <code>Promise.&lt;Array.&lt;TeamSpeakChannel&gt;&gt;</code>
     * [.clientList(filter)](#TeamSpeak3+clientList) ⇒ <code>Promise.&lt;Array.&lt;TeamSpeakClient&gt;&gt;</code>
+    * [.ftGetFileList(cid, [path], [cpw])](#TeamSpeak3+ftGetFileList) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.ftGetFileInfo(cid, name, [cpw])](#TeamSpeak3+ftGetFileInfo) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.ftStop(serverftfid, [del])](#TeamSpeak3+ftStop) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.ftDeleteFile(cid, name, [cpw])](#TeamSpeak3+ftDeleteFile) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.ftCreateDir(cid, dirname, [cpw])](#TeamSpeak3+ftCreateDir) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.ftRenameFile(cid, oldname, newname, [tcid], [cpw], [tcpw])](#TeamSpeak3+ftRenameFile) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.ftInitUpload(transfer)](#TeamSpeak3+ftInitUpload) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.ftInitDownload(transfer)](#TeamSpeak3+ftInitDownload) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.uploadFile(path, data, cid, cpw)](#TeamSpeak3+uploadFile) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.downloadIcon(name)](#TeamSpeak3+downloadIcon) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.getIconName()](#TeamSpeak3+getIconName) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.quit()](#TeamSpeak3+quit) ⇒ <code>Promise.&lt;object&gt;</code>
@@ -151,7 +158,7 @@ Represents a TeamSpeak Server Instance
 | [config.nickname] | <code>string</code> |  | The Nickname the Client should have |
 | [config.antispam] | <code>boolean</code> | <code>false</code> | Whether the AntiSpam should be activated or deactivated |
 | [config.antispamtimer] | <code>number</code> | <code>350</code> | The time between every command for the antispam (in ms) |
-| [config.keepalive] | <code>boolean</code> | <code>true</code> | Whether the Query should seen a keepalive |
+| [config.keepalive] | <code>boolean</code> | <code>true</code> | Whether the Query should send a keepalive |
 
 <a name="TeamSpeak3+execute"></a>
 
@@ -1485,6 +1492,98 @@ Lists all Clients with a given Filter
 | --- | --- | --- |
 | filter | <code>object</code> | Filter Object |
 
+<a name="TeamSpeak3+ftGetFileList"></a>
+
+### teamSpeak3.ftGetFileList(cid, [path], [cpw]) ⇒ <code>Promise.&lt;object&gt;</code>
+Displays a list of files and directories stored in the specified channels file repository.
+
+**Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
+**Returns**: <code>Promise.&lt;object&gt;</code> - Promise object which returns an Array of Files  
+**Version**: 1.6  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| cid | <code>number</code> |  | the channel id to check for |
+| [path] | <code>string</code> | <code>&quot;/&quot;</code> | the path to list |
+| [cpw] | <code>string</code> |  | the channel password |
+
+<a name="TeamSpeak3+ftGetFileInfo"></a>
+
+### teamSpeak3.ftGetFileInfo(cid, name, [cpw]) ⇒ <code>Promise.&lt;object&gt;</code>
+Displays detailed information about one or more specified files stored in a channels file repository.
+
+**Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
+**Returns**: <code>Promise.&lt;object&gt;</code> - Promise object which returns an Array of Files  
+**Version**: 1.6  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| cid | <code>number</code> | the channel id to check for |
+| name | <code>string</code> | the filepath to receive |
+| [cpw] | <code>string</code> | the channel password |
+
+<a name="TeamSpeak3+ftStop"></a>
+
+### teamSpeak3.ftStop(serverftfid, [del]) ⇒ <code>Promise.&lt;object&gt;</code>
+Displays detailed information about one or more specified files stored in a channels file repository
+
+**Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
+**Returns**: <code>Promise.&lt;object&gt;</code> - Promise object which returns an Array of Files  
+**Version**: 1.6  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| serverftfid | <code>number</code> |  | Server File Transfer ID |
+| [del] | <code>number</code> | <code>1</code> | <Description Pending> |
+
+<a name="TeamSpeak3+ftDeleteFile"></a>
+
+### teamSpeak3.ftDeleteFile(cid, name, [cpw]) ⇒ <code>Promise.&lt;object&gt;</code>
+Displays detailed information about one or more specified files stored in a channels file repository.
+
+**Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
+**Returns**: <code>Promise.&lt;object&gt;</code> - Promise object which returns an Array of Files  
+**Version**: 1.6  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| cid | <code>number</code> | the channel id to check for |
+| name | <code>string</code> | path to the file to delete |
+| [cpw] | <code>string</code> | the channel password |
+
+<a name="TeamSpeak3+ftCreateDir"></a>
+
+### teamSpeak3.ftCreateDir(cid, dirname, [cpw]) ⇒ <code>Promise.&lt;object&gt;</code>
+Displays detailed information about one or more specified files stored in a channels file repository.
+
+**Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
+**Returns**: <code>Promise.&lt;object&gt;</code> - Promise object which returns an Array of Files  
+**Version**: 1.6  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| cid | <code>number</code> | the channel id to check for |
+| dirname | <code>string</code> | path to the directory |
+| [cpw] | <code>string</code> | the channel password |
+
+<a name="TeamSpeak3+ftRenameFile"></a>
+
+### teamSpeak3.ftRenameFile(cid, oldname, newname, [tcid], [cpw], [tcpw]) ⇒ <code>Promise.&lt;object&gt;</code>
+Displays detailed information about one or more specified files stored in a channels file repository.
+
+**Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
+**Returns**: <code>Promise.&lt;object&gt;</code> - Promise object which returns an Array of Files  
+**Version**: 1.6  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| cid | <code>number</code> | the channel id to check for |
+| oldname | <code>string</code> | the path to the file which should be renamed |
+| newname | <code>string</code> | the path to the file with the new name |
+| [tcid] | <code>string</code> | target channel id if the file should be moved to a different channel |
+| [cpw] | <code>string</code> | the channel password from where the file gets renamed |
+| [tcpw] | <code>string</code> | the channel password from where the file will get transferred to |
+
 <a name="TeamSpeak3+ftInitUpload"></a>
 
 ### teamSpeak3.ftInitUpload(transfer) ⇒ <code>Promise.&lt;object&gt;</code>
@@ -1493,16 +1592,16 @@ Initializes a file transfer upload. clientftfid is an arbitrary ID to identify t
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
 **Version**: 1.0  
 
-| Param | Type | Description |
-| --- | --- | --- |
-| transfer | <code>object</code> | The Transfer Object |
-| transfer.clientftfid | <code>object</code> | Arbitary ID to Identify the Transfer |
-| transfer.name | <code>string</code> | Destination Filename |
-| transfer.cid | <code>number</code> | Channel ID to upload to |
-| transfer.cpw | <code>string</code> | Channel Password of the Channel which will be uploaded to |
-| transfer.size | <code>number</code> | Size of the File |
-| transfer.overwrite | <code>number</code> | <Description Pending> |
-| transfer.resume | <code>number</code> | <Description Pending> |
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| transfer | <code>object</code> |  | The Transfer Object |
+| [transfer.clientftfid] | <code>object</code> |  | Arbitary ID to Identify the Transfer |
+| transfer.name | <code>string</code> |  | Destination Filename |
+| transfer.size | <code>number</code> |  | Size of the File |
+| [transfer.cid] | <code>number</code> | <code>0</code> | Channel ID to upload to |
+| [transfer.cpw] | <code>string</code> |  | Channel Password of the Channel which will be uploaded to |
+| [transfer.overwrite] | <code>number</code> | <code>1</code> | <Description Pending> |
+| [transfer.resume] | <code>number</code> | <code>0</code> | <Description Pending> |
 
 <a name="TeamSpeak3+ftInitDownload"></a>
 
@@ -1520,6 +1619,21 @@ Initializes a file transfer download. clientftfid is an arbitrary ID to identify
 | [transfer.cid] | <code>number</code> | <code>0</code> | Channel ID to upload to |
 | [transfer.cpw] | <code>string</code> | <code>&quot;\&quot;\&quot;&quot;</code> | Channel Password of the Channel which will be uploaded to |
 | [transfer.seekpos] | <code>number</code> | <code>0</code> | <Description Pending File Startposition?> |
+
+<a name="TeamSpeak3+uploadFile"></a>
+
+### teamSpeak3.uploadFile(path, data, cid, cpw) ⇒ <code>Promise.&lt;object&gt;</code>
+Returns an Icon with the given Name
+
+**Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
+**Version**: 1.0  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| path | <code>string</code> | the path whith the filename where the file should be uploaded to |
+| data | <code>string</code> \| <code>buffer</code> | The data to upload |
+| cid | <code>number</code> | Channel ID to upload to |
+| cpw | <code>string</code> | Channel Password of the Channel which will be uploaded to |
 
 <a name="TeamSpeak3+downloadIcon"></a>
 
