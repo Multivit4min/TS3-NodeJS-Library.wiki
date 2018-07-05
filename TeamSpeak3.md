@@ -1525,7 +1525,7 @@ Displays detailed information about one or more specified files stored in a chan
 <a name="TeamSpeak3+ftStop"></a>
 
 ### teamSpeak3.ftStop(serverftfid, [del]) ⇒ <code>Promise.&lt;object&gt;</code>
-Displays detailed information about one or more specified files stored in a channels file repository
+Stops the running file transfer with server-side ID serverftfid.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
 **Returns**: <code>Promise.&lt;object&gt;</code> - Promise object which returns an Array of Files  
@@ -1539,7 +1539,7 @@ Displays detailed information about one or more specified files stored in a chan
 <a name="TeamSpeak3+ftDeleteFile"></a>
 
 ### teamSpeak3.ftDeleteFile(cid, name, [cpw]) ⇒ <code>Promise.&lt;object&gt;</code>
-Displays detailed information about one or more specified files stored in a channels file repository.
+Deletes one or more files stored in a channels file repository
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
 **Returns**: <code>Promise.&lt;object&gt;</code> - Promise object which returns an Array of Files  
@@ -1554,7 +1554,7 @@ Displays detailed information about one or more specified files stored in a chan
 <a name="TeamSpeak3+ftCreateDir"></a>
 
 ### teamSpeak3.ftCreateDir(cid, dirname, [cpw]) ⇒ <code>Promise.&lt;object&gt;</code>
-Displays detailed information about one or more specified files stored in a channels file repository.
+Creates new directory in a channels file repository
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
 **Returns**: <code>Promise.&lt;object&gt;</code> - Promise object which returns an Array of Files  
@@ -1569,7 +1569,7 @@ Displays detailed information about one or more specified files stored in a chan
 <a name="TeamSpeak3+ftRenameFile"></a>
 
 ### teamSpeak3.ftRenameFile(cid, oldname, newname, [tcid], [cpw], [tcpw]) ⇒ <code>Promise.&lt;object&gt;</code>
-Displays detailed information about one or more specified files stored in a channels file repository.
+Renames a file in a channels file repository. If the two parameters tcid and tcpw are specified, the file will be moved into another channels file repository
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
 **Returns**: <code>Promise.&lt;object&gt;</code> - Promise object which returns an Array of Files  
@@ -1587,7 +1587,8 @@ Displays detailed information about one or more specified files stored in a chan
 <a name="TeamSpeak3+ftInitUpload"></a>
 
 ### teamSpeak3.ftInitUpload(transfer) ⇒ <code>Promise.&lt;object&gt;</code>
-Initializes a file transfer upload. clientftfid is an arbitrary ID to identify the file transfer on client-side. On success, the server generates a new ftkey which is required to start uploading the file through TeamSpeak 3's file transfer interface.
+Initializes a file transfer upload. clientftfid is an arbitrary ID to identify the file transfer on client-side.
+On success, the server generates a new ftkey which is required to start uploading the file through TeamSpeak 3's file transfer interface.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
 **Version**: 1.0  
@@ -1606,7 +1607,8 @@ Initializes a file transfer upload. clientftfid is an arbitrary ID to identify t
 <a name="TeamSpeak3+ftInitDownload"></a>
 
 ### teamSpeak3.ftInitDownload(transfer) ⇒ <code>Promise.&lt;object&gt;</code>
-Initializes a file transfer download. clientftfid is an arbitrary ID to identify the file transfer on client-side. On success, the server generates a new ftkey which is required to start downloading the file through TeamSpeak 3's file transfer interface.
+Initializes a file transfer download. clientftfid is an arbitrary ID to identify the file transfer on client-side.
+On success, the server generates a new ftkey which is required to start downloading the file through TeamSpeak 3's file transfer interface.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
 **Version**: 1.0  
