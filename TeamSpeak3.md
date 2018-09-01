@@ -4,7 +4,7 @@
 Main TeamSpeak Query Class
 
 **Kind**: global class  
-**Emits**: [<code>ready</code>](#TeamSpeak3+event_ready), [<code>error</code>](#TeamSpeak3+event_error), [<code>close</code>](#TeamSpeak3+event_close), [<code>channeldelete</code>](#TeamSpeak3+event_channeldelete), [<code>channelmoved</code>](#TeamSpeak3+event_channelmoved), [<code>channelcreate</code>](#TeamSpeak3+event_channelcreate), [<code>channeledit</code>](#TeamSpeak3+event_channeledit), [<code>serveredit</code>](#TeamSpeak3+event_serveredit), [<code>clientmoved</code>](#TeamSpeak3+event_clientmoved), [<code>textmessage</code>](#TeamSpeak3+event_textmessage), [<code>clientdisconnect</code>](#TeamSpeak3+event_clientdisconnect), [<code>clientconnect</code>](#TeamSpeak3+event_clientconnect)  
+**Emits**: [<code>ready</code>](#TeamSpeak3+event_ready), [<code>error</code>](#TeamSpeak3+event_error), [<code>close</code>](#TeamSpeak3+event_close), [<code>debug</code>](#TeamSpeak3+event_debug), [<code>channeldelete</code>](#TeamSpeak3+event_channeldelete), [<code>channelmoved</code>](#TeamSpeak3+event_channelmoved), [<code>channelcreate</code>](#TeamSpeak3+event_channelcreate), [<code>channeledit</code>](#TeamSpeak3+event_channeledit), [<code>serveredit</code>](#TeamSpeak3+event_serveredit), [<code>clientmoved</code>](#TeamSpeak3+event_clientmoved), [<code>textmessage</code>](#TeamSpeak3+event_textmessage), [<code>clientdisconnect</code>](#TeamSpeak3+event_clientdisconnect), [<code>clientconnect</code>](#TeamSpeak3+event_clientconnect), [<code>flooding</code>](#TeamSpeak3+event_flooding)  
 
 * [TeamSpeak3](#TeamSpeak3)
     * [new TeamSpeak3([config])](#new_TeamSpeak3_new)
@@ -22,48 +22,48 @@ Main TeamSpeak Query Class
     * [.useBySid(sid)](#TeamSpeak3+useBySid) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.whoami()](#TeamSpeak3+whoami) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.serverInfo()](#TeamSpeak3+serverInfo) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.serverIdGetByPort(port)](#TeamSpeak3+serverIdGetByPort) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.serverIdGetByPort(virtualserver_port)](#TeamSpeak3+serverIdGetByPort) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.serverEdit(properties)](#TeamSpeak3+serverEdit) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.serverProcessStop([msg])](#TeamSpeak3+serverProcessStop) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.serverProcessStop([reasonmsg])](#TeamSpeak3+serverProcessStop) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.connectionInfo()](#TeamSpeak3+connectionInfo) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.serverCreate(properties)](#TeamSpeak3+serverCreate) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.serverDelete(sid)](#TeamSpeak3+serverDelete) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.serverStart(sid)](#TeamSpeak3+serverStart) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.serverStop(sid, [msg])](#TeamSpeak3+serverStop) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.serverStop(sid, [reasonmsg])](#TeamSpeak3+serverStop) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.serverGroupCreate(name, [type])](#TeamSpeak3+serverGroupCreate) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.serverGroupClientList(sgid)](#TeamSpeak3+serverGroupClientList) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.serverGroupAddClient(cldbid, sgid)](#TeamSpeak3+serverGroupAddClient) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.serverGroupDelClient(cldbid, sgid)](#TeamSpeak3+serverGroupDelClient) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.serverGroupDel(sgid, force)](#TeamSpeak3+serverGroupDel) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.serverGroupDel(sgid, [force])](#TeamSpeak3+serverGroupDel) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.serverGroupCopy(ssgid, [tsgid], [type], [name])](#TeamSpeak3+serverGroupCopy) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.serverGroupRename(sgid, name)](#TeamSpeak3+serverGroupRename) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.serverGroupPermList(sgid, [permsid])](#TeamSpeak3+serverGroupPermList) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.serverGroupAddPerm(sgid, perm, value, [permsid], [skip], [negate])](#TeamSpeak3+serverGroupAddPerm) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.serverGroupDelPerm(sgid, perm, [permsid])](#TeamSpeak3+serverGroupDelPerm) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.channelCreate(name, [type])](#TeamSpeak3+channelCreate) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.channelCreate(name, [properties])](#TeamSpeak3+channelCreate) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.channelGroupCreate(name, [type])](#TeamSpeak3+channelGroupCreate) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.getChannelByID(cid)](#TeamSpeak3+getChannelByID) ⇒ <code>Promise.&lt;TeamSpeakChannel&gt;</code>
-    * [.getChannelByName(name)](#TeamSpeak3+getChannelByName) ⇒ <code>Promise.&lt;TeamSpeakChannel&gt;</code>
+    * [.getChannelByName(channel_name)](#TeamSpeak3+getChannelByName) ⇒ <code>Promise.&lt;TeamSpeakChannel&gt;</code>
     * [.channelInfo(cid)](#TeamSpeak3+channelInfo) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.channelMove(cid, cpid, [order])](#TeamSpeak3+channelMove) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.channelDelete(cid, force)](#TeamSpeak3+channelDelete) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.channelEdit(cid, properties)](#TeamSpeak3+channelEdit) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.channelPermList(cid, permsid)](#TeamSpeak3+channelPermList) ⇒ <code>Promise.&lt;Array.&lt;object&gt;&gt;</code>
-    * [.channelSetPerm(cid, perm, value, sid)](#TeamSpeak3+channelSetPerm) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.channelDelete(cid, [force])](#TeamSpeak3+channelDelete) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.channelEdit(cid, [properties])](#TeamSpeak3+channelEdit) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.channelPermList(cid, [permsid])](#TeamSpeak3+channelPermList) ⇒ <code>Promise.&lt;Array.&lt;object&gt;&gt;</code>
+    * [.channelSetPerm(cid, perm, value, [sid])](#TeamSpeak3+channelSetPerm) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.channelDelPerm(cid, perm, sid)](#TeamSpeak3+channelDelPerm) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.getClientByID(clid)](#TeamSpeak3+getClientByID) ⇒ <code>Promise.&lt;TeamSpeakClient&gt;</code>
-    * [.getClientByDBID(cldbid)](#TeamSpeak3+getClientByDBID) ⇒ <code>Promise.&lt;TeamSpeakClient&gt;</code>
-    * [.getClientByUID(uid)](#TeamSpeak3+getClientByUID) ⇒ <code>Promise.&lt;TeamSpeakClient&gt;</code>
-    * [.getClientByName(name)](#TeamSpeak3+getClientByName) ⇒ <code>Promise.&lt;TeamSpeakClient&gt;</code>
+    * [.getClientByDBID(client_database_id)](#TeamSpeak3+getClientByDBID) ⇒ <code>Promise.&lt;TeamSpeakClient&gt;</code>
+    * [.getClientByUID(client_unique_identifier)](#TeamSpeak3+getClientByUID) ⇒ <code>Promise.&lt;TeamSpeakClient&gt;</code>
+    * [.getClientByName(client_nickname)](#TeamSpeak3+getClientByName) ⇒ <code>Promise.&lt;TeamSpeakClient&gt;</code>
     * [.clientInfo(clid)](#TeamSpeak3+clientInfo) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.clientDBList([start], [duration], count)](#TeamSpeak3+clientDBList) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.clientDBInfo(dbid)](#TeamSpeak3+clientDBInfo) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.clientKick(clid, reasonid, msg)](#TeamSpeak3+clientKick) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.clientDBInfo(cldbid)](#TeamSpeak3+clientDBInfo) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.clientKick(clid, reasonid, reasonmsg)](#TeamSpeak3+clientKick) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.clientMove(clid, cid, [cpw])](#TeamSpeak3+clientMove) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.clientPoke(clid, msg)](#TeamSpeak3+clientPoke) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.clientPermList(dbid, [permsid])](#TeamSpeak3+clientPermList) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.clientAddPerm(dbid, perm, value, [permsid], [skip], [negate])](#TeamSpeak3+clientAddPerm) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.clientDelPerm(dbid, perm, [permsid])](#TeamSpeak3+clientDelPerm) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.clientPermList(cldbid, [permsid])](#TeamSpeak3+clientPermList) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.clientAddPerm(cldbid, perm, value, [permsid], [skip], [negate])](#TeamSpeak3+clientAddPerm) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.clientDelPerm(cldbid, perm, [permsid])](#TeamSpeak3+clientDelPerm) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.customSearch(ident, target)](#TeamSpeak3+customSearch) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.customInfo(cldbid)](#TeamSpeak3+customInfo) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.customDelete(cldbid, ident)](#TeamSpeak3+customDelete) ⇒ <code>Promise.&lt;object&gt;</code>
@@ -88,26 +88,26 @@ Main TeamSpeak Query Class
     * [.permFind(perm)](#TeamSpeak3+permFind) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.permReset()](#TeamSpeak3+permReset) ⇒ <code>Promise</code>
     * [.privilegekeyList()](#TeamSpeak3+privilegekeyList) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.privilegekeyAdd(type, group, [cid], [description])](#TeamSpeak3+privilegekeyAdd) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.privilegekeyAdd(tokentype, group, [cid], [description])](#TeamSpeak3+privilegekeyAdd) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.privilegekeyDelete(token)](#TeamSpeak3+privilegekeyDelete) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.privilegekeyUse(token)](#TeamSpeak3+privilegekeyUse) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.messageList()](#TeamSpeak3+messageList) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.messageAdd(uid, subject, text)](#TeamSpeak3+messageAdd) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.messageDel(id)](#TeamSpeak3+messageDel) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.messageGet(id)](#TeamSpeak3+messageGet) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.messageUpdate(id, read)](#TeamSpeak3+messageUpdate) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.complainList([dbid])](#TeamSpeak3+complainList) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.complainAdd(dbid, [message])](#TeamSpeak3+complainAdd) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.messageAdd(cluid, subject, text)](#TeamSpeak3+messageAdd) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.messageDel(msgid)](#TeamSpeak3+messageDel) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.messageGet(msgid)](#TeamSpeak3+messageGet) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.messageUpdate(msgid, [flag])](#TeamSpeak3+messageUpdate) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.complainList([cldbid])](#TeamSpeak3+complainList) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.complainAdd(cldbid, [message])](#TeamSpeak3+complainAdd) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.complainDel(tcldbid, fcldbid)](#TeamSpeak3+complainDel) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.banList()](#TeamSpeak3+banList) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.banAdd([ip], [name], [uid], time, reason)](#TeamSpeak3+banAdd) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.banDel([id])](#TeamSpeak3+banDel) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.banAdd([ip], [name], [uid], time, banreason)](#TeamSpeak3+banAdd) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.banDel([banid])](#TeamSpeak3+banDel) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.logView([lines], [reverse], [instance], [begin_pos])](#TeamSpeak3+logView) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.logAdd(level, msg)](#TeamSpeak3+logAdd) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.logAdd(loglevel, logmsg)](#TeamSpeak3+logAdd) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.gm(msg)](#TeamSpeak3+gm) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.clientDBInfo(cldbid)](#TeamSpeak3+clientDBInfo) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.clientDBFind(pattern, isUid)](#TeamSpeak3+clientDBFind) ⇒ <code>Promise.&lt;object&gt;</code>
-    * [.clientDBEdit(cldbid, properties)](#TeamSpeak3+clientDBEdit) ⇒ <code>Promise.&lt;object&gt;</code>
+    * [.clientDBEdit(cldbid, [properties])](#TeamSpeak3+clientDBEdit) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.clientDBDelete(cldbid, properties)](#TeamSpeak3+clientDBDelete) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.serverList()](#TeamSpeak3+serverList) ⇒ <code>Promise.&lt;Array.&lt;TeamSpeakServer&gt;&gt;</code>
     * [.channelGroupList(filter)](#TeamSpeak3+channelGroupList) ⇒ <code>Promise.&lt;Array.&lt;TeamSpeakChannelGroup&gt;&gt;</code>
@@ -130,6 +130,8 @@ Main TeamSpeak Query Class
     * ["ready"](#TeamSpeak3+event_ready)
     * ["close"](#TeamSpeak3+event_close) ⇒ <code>object</code>
     * ["error"](#TeamSpeak3+event_error) ⇒ <code>object</code>
+    * ["flooding"](#TeamSpeak3+event_flooding) ⇒ <code>object</code>
+    * ["debug"](#TeamSpeak3+event_debug) ⇒ <code>object</code>
     * ["clientconnect"](#TeamSpeak3+event_clientconnect)
     * ["clientdisconnect"](#TeamSpeak3+event_clientdisconnect)
     * ["textmessage"](#TeamSpeak3+event_textmessage)
@@ -156,8 +158,6 @@ Represents a TeamSpeak Server Instance
 | [config.username] | <code>string</code> |  | The username to authenticate with the TeamSpeak Server |
 | [config.password] | <code>string</code> |  | The password to authenticate with the TeamSpeak Server |
 | [config.nickname] | <code>string</code> |  | The Nickname the Client should have |
-| [config.antispam] | <code>boolean</code> | <code>false</code> | Whether the AntiSpam should be activated or deactivated |
-| [config.antispamtimer] | <code>number</code> | <code>350</code> | The time between every command for the antispam (in ms) |
 | [config.keepalive] | <code>boolean</code> | <code>true</code> | Whether the Query should send a keepalive |
 
 <a name="TeamSpeak3+execute"></a>
@@ -195,10 +195,10 @@ Subscribes to an Event.
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
 **Version**: 1.0  
 
-| Param | Type | Default | Description |
-| --- | --- | --- | --- |
-| event | <code>string</code> |  | The Event on which should be subscribed |
-| [id] | <code>number</code> | <code>false</code> | The Channel ID |
+| Param | Type | Description |
+| --- | --- | --- |
+| event | <code>string</code> | The Event on which should be subscribed |
+| [id] | <code>number</code> | The Channel ID, only required when subscribing to the "channel" event |
 
 <a name="TeamSpeak3+login"></a>
 
@@ -301,7 +301,7 @@ Displays detailed configuration information about the selected virtual server in
 **Version**: 1.0  
 <a name="TeamSpeak3+serverIdGetByPort"></a>
 
-### teamSpeak3.serverIdGetByPort(port) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.serverIdGetByPort(virtualserver_port) ⇒ <code>Promise.&lt;object&gt;</code>
 Displays the database ID of the virtual server running on the UDP port
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -309,7 +309,7 @@ Displays the database ID of the virtual server running on the UDP port
 
 | Param | Type | Description |
 | --- | --- | --- |
-| port | <code>number</code> | The Server Port where data should be retrieved |
+| virtualserver_port | <code>number</code> | The Server Port where data should be retrieved |
 
 <a name="TeamSpeak3+serverEdit"></a>
 
@@ -325,7 +325,7 @@ Changes the selected virtual servers configuration using given properties. Note 
 
 <a name="TeamSpeak3+serverProcessStop"></a>
 
-### teamSpeak3.serverProcessStop([msg]) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.serverProcessStop([reasonmsg]) ⇒ <code>Promise.&lt;object&gt;</code>
 Stops the entire TeamSpeak 3 Server instance by shutting down the process.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -333,7 +333,7 @@ Stops the entire TeamSpeak 3 Server instance by shutting down the process.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| [msg] | <code>string</code> | Specifies a text message that is sent to the clients before the client disconnects (requires TeamSpeak Server 3.2.0 or newer). |
+| [reasonmsg] | <code>string</code> | Specifies a text message that is sent to the clients before the client disconnects (requires TeamSpeak Server 3.2.0 or newer). |
 
 <a name="TeamSpeak3+connectionInfo"></a>
 
@@ -381,7 +381,7 @@ Starts the virtual server. Depending on your permissions, you're able to start e
 
 <a name="TeamSpeak3+serverStop"></a>
 
-### teamSpeak3.serverStop(sid, [msg]) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.serverStop(sid, [reasonmsg]) ⇒ <code>Promise.&lt;object&gt;</code>
 Stops the virtual server. Depending on your permissions, you're able to stop either your own virtual server only or all virtual servers in the server instance.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -390,7 +390,7 @@ Stops the virtual server. Depending on your permissions, you're able to stop eit
 | Param | Type | Description |
 | --- | --- | --- |
 | sid | <code>number</code> | the server id |
-| [msg] | <code>string</code> | Specifies a text message that is sent to the clients before the client disconnects (requires TeamSpeak Server 3.2.0 or newer). |
+| [reasonmsg] | <code>string</code> | Specifies a text message that is sent to the clients before the client disconnects (requires TeamSpeak Server 3.2.0 or newer). |
 
 <a name="TeamSpeak3+serverGroupCreate"></a>
 
@@ -445,7 +445,7 @@ Removes the client from the server group specified with sgid.
 
 <a name="TeamSpeak3+serverGroupDel"></a>
 
-### teamSpeak3.serverGroupDel(sgid, force) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.serverGroupDel(sgid, [force]) ⇒ <code>Promise.&lt;object&gt;</code>
 Deletes the server group. If force is set to 1, the server group will be deleted even if there are clients within.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -454,7 +454,7 @@ Deletes the server group. If force is set to 1, the server group will be deleted
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
 | sgid | <code>number</code> |  | the ServerGroup id |
-| force | <code>number</code> | <code>0</code> | If set to 1 the ServerGroup will be deleted even when Clients are in it |
+| [force] | <code>number</code> | <code>0</code> | If set to 1 the ServerGroup will be deleted even when Clients are in it |
 
 <a name="TeamSpeak3+serverGroupCopy"></a>
 
@@ -530,7 +530,7 @@ Removes a set of specified permissions from the server group. A permission can b
 
 <a name="TeamSpeak3+channelCreate"></a>
 
-### teamSpeak3.channelCreate(name, [type]) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.channelCreate(name, [properties]) ⇒ <code>Promise.&lt;object&gt;</code>
 Creates a new channel using the given properties. Note that this command accepts multiple properties which means that you're able to specifiy all settings of the new channel at once.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -539,7 +539,7 @@ Creates a new channel using the given properties. Note that this command accepts
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
 | name | <code>string</code> |  | The Name of the Channel |
-| [type] | <code>object</code> | <code>{}</code> | Properties of the Channel |
+| [properties] | <code>object</code> | <code>{}</code> | Properties of the Channel |
 
 <a name="TeamSpeak3+channelGroupCreate"></a>
 
@@ -569,7 +569,7 @@ Retrieves a Single Channel by the given Channel ID
 
 <a name="TeamSpeak3+getChannelByName"></a>
 
-### teamSpeak3.getChannelByName(name) ⇒ <code>Promise.&lt;TeamSpeakChannel&gt;</code>
+### teamSpeak3.getChannelByName(channel_name) ⇒ <code>Promise.&lt;TeamSpeakChannel&gt;</code>
 Retrieves a Single Channel by the given Channel Name
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -578,7 +578,7 @@ Retrieves a Single Channel by the given Channel Name
 
 | Param | Type | Description |
 | --- | --- | --- |
-| name | <code>number</code> | The Name of the Channel |
+| channel_name | <code>number</code> | The Name of the Channel |
 
 <a name="TeamSpeak3+channelInfo"></a>
 
@@ -608,7 +608,7 @@ Moves a channel to a new parent channel with the ID cpid. If order is specified,
 
 <a name="TeamSpeak3+channelDelete"></a>
 
-### teamSpeak3.channelDelete(cid, force) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.channelDelete(cid, [force]) ⇒ <code>Promise.&lt;object&gt;</code>
 Deletes an existing channel by ID. If force is set to 1, the channel will be deleted even if there are clients within. The clients will be kicked to the default channel with an appropriate reason message.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -617,24 +617,24 @@ Deletes an existing channel by ID. If force is set to 1, the channel will be del
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
 | cid | <code>number</code> |  | the channel id |
-| force | <code>number</code> | <code>0</code> | If set to 1 the Channel will be deleted even when Clients are in it |
+| [force] | <code>number</code> | <code>0</code> | If set to 1 the Channel will be deleted even when Clients are in it |
 
 <a name="TeamSpeak3+channelEdit"></a>
 
-### teamSpeak3.channelEdit(cid, properties) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.channelEdit(cid, [properties]) ⇒ <code>Promise.&lt;object&gt;</code>
 Changes a channels configuration using given properties. Note that this command accepts multiple properties which means that you're able to change all settings of the channel specified with cid at once.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
 **Version**: 1.0  
 
-| Param | Type | Description |
-| --- | --- | --- |
-| cid | <code>number</code> | the channel id |
-| properties | <code>number</code> | The Properties of the Channel which should get changed |
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| cid | <code>number</code> |  | the channel id |
+| [properties] | <code>object</code> | <code>{}</code> | The Properties of the Channel which should get changed |
 
 <a name="TeamSpeak3+channelPermList"></a>
 
-### teamSpeak3.channelPermList(cid, permsid) ⇒ <code>Promise.&lt;Array.&lt;object&gt;&gt;</code>
+### teamSpeak3.channelPermList(cid, [permsid]) ⇒ <code>Promise.&lt;Array.&lt;object&gt;&gt;</code>
 Displays a list of permissions defined for a channel.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -643,11 +643,11 @@ Displays a list of permissions defined for a channel.
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
 | cid | <code>number</code> |  | the channel id |
-| permsid | <code>boolean</code> | <code>false</code> | Whether the Perm SID should be displayed aswell |
+| [permsid] | <code>boolean</code> | <code>false</code> | Whether the Perm SID should be displayed aswell |
 
 <a name="TeamSpeak3+channelSetPerm"></a>
 
-### teamSpeak3.channelSetPerm(cid, perm, value, sid) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.channelSetPerm(cid, perm, value, [sid]) ⇒ <code>Promise.&lt;object&gt;</code>
 Adds a set of specified permissions to a channel. Multiple permissions can be added by providing the two parameters of each permission. A permission can be specified by permid or permsid.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -658,7 +658,7 @@ Adds a set of specified permissions to a channel. Multiple permissions can be ad
 | cid | <code>number</code> |  | the channel id |
 | perm | <code>string</code> \| <code>number</code> |  | The permid or permsid |
 | value | <code>number</code> |  | The Value which should be set |
-| sid | <code>boolean</code> | <code>false</code> | If the given Perm is a permsid |
+| [sid] | <code>boolean</code> | <code>false</code> | If the given Perm is a permsid |
 
 <a name="TeamSpeak3+channelDelPerm"></a>
 
@@ -689,7 +689,7 @@ Retrieves a Single Client by the given Client ID
 
 <a name="TeamSpeak3+getClientByDBID"></a>
 
-### teamSpeak3.getClientByDBID(cldbid) ⇒ <code>Promise.&lt;TeamSpeakClient&gt;</code>
+### teamSpeak3.getClientByDBID(client_database_id) ⇒ <code>Promise.&lt;TeamSpeakClient&gt;</code>
 Retrieves a Single Client by the given Client Database ID
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -698,11 +698,11 @@ Retrieves a Single Client by the given Client Database ID
 
 | Param | Type | Description |
 | --- | --- | --- |
-| cldbid | <code>number</code> | The Client Database Id |
+| client_database_id | <code>number</code> | The Client Database Id |
 
 <a name="TeamSpeak3+getClientByUID"></a>
 
-### teamSpeak3.getClientByUID(uid) ⇒ <code>Promise.&lt;TeamSpeakClient&gt;</code>
+### teamSpeak3.getClientByUID(client_unique_identifier) ⇒ <code>Promise.&lt;TeamSpeakClient&gt;</code>
 Retrieves a Single Client by the given Client Unique Identifier
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -711,11 +711,11 @@ Retrieves a Single Client by the given Client Unique Identifier
 
 | Param | Type | Description |
 | --- | --- | --- |
-| uid | <code>string</code> | The Client Unique Identifier |
+| client_unique_identifier | <code>string</code> | The Client Unique Identifier |
 
 <a name="TeamSpeak3+getClientByName"></a>
 
-### teamSpeak3.getClientByName(name) ⇒ <code>Promise.&lt;TeamSpeakClient&gt;</code>
+### teamSpeak3.getClientByName(client_nickname) ⇒ <code>Promise.&lt;TeamSpeakClient&gt;</code>
 Retrieves a Single Client by the given Client Unique Identifier
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -724,7 +724,7 @@ Retrieves a Single Client by the given Client Unique Identifier
 
 | Param | Type | Description |
 | --- | --- | --- |
-| name | <code>string</code> | The Nickname of the Client |
+| client_nickname | <code>string</code> | The Nickname of the Client |
 
 <a name="TeamSpeak3+clientInfo"></a>
 
@@ -756,7 +756,7 @@ Returns the Clients Database List
 
 <a name="TeamSpeak3+clientDBInfo"></a>
 
-### teamSpeak3.clientDBInfo(dbid) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.clientDBInfo(cldbid) ⇒ <code>Promise.&lt;object&gt;</code>
 Returns the Clients Database Info
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -765,11 +765,11 @@ Returns the Clients Database Info
 
 | Param | Type | Description |
 | --- | --- | --- |
-| dbid | <code>number</code> | the client database id |
+| cldbid | <code>number</code> | the client database id |
 
 <a name="TeamSpeak3+clientKick"></a>
 
-### teamSpeak3.clientKick(clid, reasonid, msg) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.clientKick(clid, reasonid, reasonmsg) ⇒ <code>Promise.&lt;object&gt;</code>
 Kicks the Client from the Server
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -780,7 +780,7 @@ Kicks the Client from the Server
 | --- | --- | --- |
 | clid | <code>number</code> | the client id |
 | reasonid | <code>number</code> | the reasonid |
-| msg | <code>string</code> | The Message the Client should receive when getting kicked |
+| reasonmsg | <code>string</code> | The Message the Client should receive when getting kicked |
 
 <a name="TeamSpeak3+clientMove"></a>
 
@@ -791,11 +791,11 @@ Moves the Client to a different Channel
 **Returns**: <code>Promise.&lt;object&gt;</code> - Promise Object  
 **Version**: 1.0  
 
-| Param | Type | Default | Description |
-| --- | --- | --- | --- |
-| clid | <code>number</code> |  | the client id |
-| cid | <code>number</code> |  | Channel ID in which the Client should get moved |
-| [cpw] | <code>string</code> | <code>&quot;\&quot;\&quot;&quot;</code> | The Channel Password |
+| Param | Type | Description |
+| --- | --- | --- |
+| clid | <code>number</code> | the client id |
+| cid | <code>number</code> | Channel ID in which the Client should get moved |
+| [cpw] | <code>string</code> | The Channel Password |
 
 <a name="TeamSpeak3+clientPoke"></a>
 
@@ -813,7 +813,7 @@ Pokes the Client with a certain message
 
 <a name="TeamSpeak3+clientPermList"></a>
 
-### teamSpeak3.clientPermList(dbid, [permsid]) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.clientPermList(cldbid, [permsid]) ⇒ <code>Promise.&lt;object&gt;</code>
 Displays a list of permissions defined for a client
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -821,12 +821,12 @@ Displays a list of permissions defined for a client
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
-| dbid | <code>number</code> |  | the client database id |
+| cldbid | <code>number</code> |  | the client database id |
 | [permsid] | <code>boolean</code> | <code>false</code> | If the permsid option is set to true the output will contain the permission names. |
 
 <a name="TeamSpeak3+clientAddPerm"></a>
 
-### teamSpeak3.clientAddPerm(dbid, perm, value, [permsid], [skip], [negate]) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.clientAddPerm(cldbid, perm, value, [permsid], [skip], [negate]) ⇒ <code>Promise.&lt;object&gt;</code>
 Adds a set of specified permissions to a client. Multiple permissions can be added by providing the three parameters of each permission. A permission can be specified by permid or permsid.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -834,7 +834,7 @@ Adds a set of specified permissions to a client. Multiple permissions can be add
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
-| dbid | <code>number</code> |  | the client database id |
+| cldbid | <code>number</code> |  | the client database id |
 | perm | <code>string</code> \| <code>number</code> |  | The permid or permsid |
 | value | <code>number</code> |  | Value of the Permission |
 | [permsid] | <code>boolean</code> | <code>false</code> | Whether a permsid or permid should be used |
@@ -843,7 +843,7 @@ Adds a set of specified permissions to a client. Multiple permissions can be add
 
 <a name="TeamSpeak3+clientDelPerm"></a>
 
-### teamSpeak3.clientDelPerm(dbid, perm, [permsid]) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.clientDelPerm(cldbid, perm, [permsid]) ⇒ <code>Promise.&lt;object&gt;</code>
 Removes a set of specified permissions from a client. Multiple permissions can be removed at once. A permission can be specified by permid or permsid
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -851,7 +851,7 @@ Removes a set of specified permissions from a client. Multiple permissions can b
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
-| dbid | <code>number</code> |  | the client database id |
+| cldbid | <code>number</code> |  | the client database id |
 | perm | <code>string</code> \| <code>number</code> |  | The permid or permsid |
 | [permsid] | <code>boolean</code> | <code>false</code> | Whether a permsid or permid should be used |
 
@@ -1174,7 +1174,7 @@ Retrieves a list of privilege keys available including their type and group IDs.
 **Version**: 1.0  
 <a name="TeamSpeak3+privilegekeyAdd"></a>
 
-### teamSpeak3.privilegekeyAdd(type, group, [cid], [description]) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.privilegekeyAdd(tokentype, group, [cid], [description]) ⇒ <code>Promise.&lt;object&gt;</code>
 Create a new token. If type is set to 0, the ID specified with tokenid will be a server group ID. Otherwise, tokenid is used as a channel group ID and you need to provide a valid channel ID using channelid.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -1182,7 +1182,7 @@ Create a new token. If type is set to 0, the ID specified with tokenid will be a
 
 | Param | Type | Description |
 | --- | --- | --- |
-| type | <code>number</code> | Token Type |
+| tokentype | <code>number</code> | Token Type |
 | group | <code>number</code> | Depends on the Type given, add either a valid Channel Group or Server Group |
 | [cid] | <code>number</code> | Depends on the Type given, add a valid Channel ID |
 | [description] | <code>string</code> | Token Description |
@@ -1220,7 +1220,7 @@ Displays a list of offline messages you've received. The output contains the sen
 **Version**: 1.0  
 <a name="TeamSpeak3+messageAdd"></a>
 
-### teamSpeak3.messageAdd(uid, subject, text) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.messageAdd(cluid, subject, text) ⇒ <code>Promise.&lt;object&gt;</code>
 Sends an offline message to the client specified by uid.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -1228,13 +1228,13 @@ Sends an offline message to the client specified by uid.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| uid | <code>string</code> | Client Unique Identifier (uid) |
+| cluid | <code>string</code> | Client Unique Identifier (uid) |
 | subject | <code>string</code> | Subject of the message |
 | text | <code>string</code> | Message Text |
 
 <a name="TeamSpeak3+messageDel"></a>
 
-### teamSpeak3.messageDel(id) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.messageDel(msgid) ⇒ <code>Promise.&lt;object&gt;</code>
 Sends an offline message to the client specified by uid.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -1242,11 +1242,11 @@ Sends an offline message to the client specified by uid.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| id | <code>number</code> | The Message ID which should be deleted |
+| msgid | <code>number</code> | The Message ID which should be deleted |
 
 <a name="TeamSpeak3+messageGet"></a>
 
-### teamSpeak3.messageGet(id) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.messageGet(msgid) ⇒ <code>Promise.&lt;object&gt;</code>
 Displays an existing offline message with the given id from the inbox.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -1254,24 +1254,24 @@ Displays an existing offline message with the given id from the inbox.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| id | <code>number</code> | Gets the content of the Message |
+| msgid | <code>number</code> | Gets the content of the Message |
 
 <a name="TeamSpeak3+messageUpdate"></a>
 
-### teamSpeak3.messageUpdate(id, read) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.messageUpdate(msgid, [flag]) ⇒ <code>Promise.&lt;object&gt;</code>
 Displays an existing offline message with the given id from the inbox.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
 **Version**: 1.0  
 
-| Param | Type | Description |
-| --- | --- | --- |
-| id | <code>number</code> | Gets the content of the Message |
-| read | <code>number</code> | If flag is set to 1 the message will be marked as read |
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| msgid | <code>number</code> |  | Gets the content of the Message |
+| [flag] | <code>number</code> | <code>1</code> | If flag is set to 1 the message will be marked as read |
 
 <a name="TeamSpeak3+complainList"></a>
 
-### teamSpeak3.complainList([dbid]) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.complainList([cldbid]) ⇒ <code>Promise.&lt;object&gt;</code>
 Displays a list of complaints on the selected virtual server. If dbid is specified, only complaints about the targeted client will be shown.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -1279,11 +1279,11 @@ Displays a list of complaints on the selected virtual server. If dbid is specifi
 
 | Param | Type | Description |
 | --- | --- | --- |
-| [dbid] | <code>number</code> | Filter only for certain Client with the given Database ID |
+| [cldbid] | <code>number</code> | Filter only for certain Client with the given Database ID |
 
 <a name="TeamSpeak3+complainAdd"></a>
 
-### teamSpeak3.complainAdd(dbid, [message]) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.complainAdd(cldbid, [message]) ⇒ <code>Promise.&lt;object&gt;</code>
 Submits a complaint about the client with database ID dbid to the server.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -1291,7 +1291,7 @@ Submits a complaint about the client with database ID dbid to the server.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| dbid | <code>number</code> | Filter only for certain Client with the given Database ID |
+| cldbid | <code>number</code> | Filter only for certain Client with the given Database ID |
 | [message] | <code>string</code> | The Message which should be added |
 
 <a name="TeamSpeak3+complainDel"></a>
@@ -1302,10 +1302,10 @@ Deletes the complaint about the client with ID tdbid submitted by the client wit
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
 **Version**: 1.0  
 
-| Param | Type | Description |
-| --- | --- | --- |
-| tcldbid | <code>number</code> | The Target Client Database ID |
-| fcldbid | <code>number</code> | The Client Database ID which filed the Report |
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| tcldbid | <code>number</code> |  | The Target Client Database ID |
+| fcldbid | <code>number</code> | <code>false</code> | The Client Database ID which filed the Report |
 
 <a name="TeamSpeak3+banList"></a>
 
@@ -1316,7 +1316,7 @@ Displays a list of active bans on the selected virtual server.
 **Version**: 1.0  
 <a name="TeamSpeak3+banAdd"></a>
 
-### teamSpeak3.banAdd([ip], [name], [uid], time, reason) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.banAdd([ip], [name], [uid], time, banreason) ⇒ <code>Promise.&lt;object&gt;</code>
 Adds a new ban rule on the selected virtual server. All parameters are optional but at least one of the following must be set: ip, name, or uid.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -1328,11 +1328,11 @@ Adds a new ban rule on the selected virtual server. All parameters are optional 
 | [name] | <code>string</code> | Name Regex |
 | [uid] | <code>string</code> | UID Regex |
 | time | <code>number</code> | Bantime in Seconds, if left empty it will result in a permaban |
-| reason | <code>string</code> | Ban Reason |
+| banreason | <code>string</code> | Ban Reason |
 
 <a name="TeamSpeak3+banDel"></a>
 
-### teamSpeak3.banDel([id]) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.banDel([banid]) ⇒ <code>Promise.&lt;object&gt;</code>
 Removes one or all bans from the server
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -1340,7 +1340,7 @@ Removes one or all bans from the server
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
-| [id] | <code>number</code> | <code>false</code> | The BanID to remove, if not provided it will remove all bans |
+| [banid] | <code>number</code> | <code>false</code> | The BanID to remove, if not provided it will remove all bans |
 
 <a name="TeamSpeak3+logView"></a>
 
@@ -1359,7 +1359,7 @@ Displays a specified number of entries from the servers log. If instance is set 
 
 <a name="TeamSpeak3+logAdd"></a>
 
-### teamSpeak3.logAdd(level, msg) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.logAdd(loglevel, logmsg) ⇒ <code>Promise.&lt;object&gt;</code>
 Writes a custom entry into the servers log. Depending on your permissions, you'll be able to add entries into the server instance log and/or your virtual servers log. The loglevel parameter specifies the type of the entry
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
@@ -1367,8 +1367,8 @@ Writes a custom entry into the servers log. Depending on your permissions, you'l
 
 | Param | Type | Description |
 | --- | --- | --- |
-| level | <code>number</code> | Level 1 to 4 |
-| msg | <code>string</code> | Message to log |
+| loglevel | <code>number</code> | Level 1 to 4 |
+| logmsg | <code>string</code> | Message to log |
 
 <a name="TeamSpeak3+gm"></a>
 
@@ -1409,16 +1409,16 @@ Displays a list of client database IDs matching a given pattern. You can either 
 
 <a name="TeamSpeak3+clientDBEdit"></a>
 
-### teamSpeak3.clientDBEdit(cldbid, properties) ⇒ <code>Promise.&lt;object&gt;</code>
+### teamSpeak3.clientDBEdit(cldbid, [properties]) ⇒ <code>Promise.&lt;object&gt;</code>
 Changes a clients settings using given properties.
 
 **Kind**: instance method of [<code>TeamSpeak3</code>](#TeamSpeak3)  
 **Version**: 1.0  
 
-| Param | Type | Description |
-| --- | --- | --- |
-| cldbid | <code>string</code> | The Client Database ID which should be edited |
-| properties | <code>object</code> | The Properties which should be modified |
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| cldbid | <code>string</code> |  | The Client Database ID which should be edited |
+| [properties] | <code>object</code> | <code>{}</code> | The Properties which should be modified |
 
 <a name="TeamSpeak3+clientDBDelete"></a>
 
@@ -1694,6 +1694,21 @@ and also gets fired when there was an error after receiving an event
 
 **Kind**: event emitted by [<code>TeamSpeak3</code>](#TeamSpeak3)  
 **Returns**: <code>object</code> - - return the error object  
+<a name="TeamSpeak3+event_flooding"></a>
+
+### "flooding" ⇒ <code>object</code>
+Query Flooding Error
+Gets fired when the TeamSpeak Query gets flooding errors
+
+**Kind**: event emitted by [<code>TeamSpeak3</code>](#TeamSpeak3)  
+**Returns**: <code>object</code> - - return the error object  
+<a name="TeamSpeak3+event_debug"></a>
+
+### "debug" ⇒ <code>object</code>
+Forwards any debug messages
+
+**Kind**: event emitted by [<code>TeamSpeak3</code>](#TeamSpeak3)  
+**Returns**: <code>object</code> - - debug data  
 <a name="TeamSpeak3+event_clientconnect"></a>
 
 ### "clientconnect"
