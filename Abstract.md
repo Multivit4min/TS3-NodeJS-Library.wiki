@@ -12,7 +12,10 @@ Abstract Class
     * [.filter(array, filter)](#Abstract+filter) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.getCache()](#Abstract+getCache) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.updateCache()](#Abstract+updateCache)
+    * [.objectCopy(dst, src)](#Abstract+objectCopy) ⇒ <code>object</code>
     * [.getParent()](#Abstract+getParent) ⇒ <code>TeamSpeak3</code>
+    * ["update_<property>"](#Abstract+event_update_<property>)
+    * ["update"](#Abstract+event_update)
 
 <a name="new_Abstract_new"></a>
 
@@ -52,7 +55,6 @@ Filters an Object with given Option
 
 **Kind**: instance method of [<code>Abstract</code>](#Abstract)  
 **Returns**: <code>Promise.&lt;object&gt;</code> - Promise object  
-**Async**:   
 **Version**: 1.0  
 
 | Param | Type | Description |
@@ -74,6 +76,20 @@ Sets the Data from the Last List Command
 
 **Kind**: instance method of [<code>Abstract</code>](#Abstract)  
 **Version**: 1.0  
+<a name="Abstract+objectCopy"></a>
+
+### abstract.objectCopy(dst, src) ⇒ <code>object</code>
+Copies the the new values and keys from src to dst and returns the changes to dst
+
+**Kind**: instance method of [<code>Abstract</code>](#Abstract)  
+**Returns**: <code>object</code> - returns the updated values from src to dst  
+**Version**: 1.7  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| dst | <code>object</code> | the object to copy the src object onto |
+| src | <code>object</code> | the object with the new values |
+
 <a name="Abstract+getParent"></a>
 
 ### abstract.getParent() ⇒ <code>TeamSpeak3</code>
@@ -81,3 +97,29 @@ Returns the Parent Class
 
 **Kind**: instance method of [<code>Abstract</code>](#Abstract)  
 **Version**: 1.0  
+<a name="Abstract+event_update_<property>"></a>
+
+### "update_<property>"
+Single Property Change event
+
+**Kind**: event emitted by [<code>Abstract</code>](#Abstract)  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| from | <code>any</code> | the old value |
+| to | <code>any</code> | the new value |
+
+<a name="Abstract+event_update"></a>
+
+### "update"
+Property Change event, will retrieve all changed properties in an array
+
+**Kind**: event emitted by [<code>Abstract</code>](#Abstract)  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| change[].from | <code>any</code> | the old value |
+| change[].to | <code>any</code> | the new value |
+
